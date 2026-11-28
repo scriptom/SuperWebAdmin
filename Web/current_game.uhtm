@@ -2,6 +2,7 @@
 </head>
 <body>
 <form method="post" action="%PostAction%" name="game">
+  <input type="hidden" name="PugId" value="%PugId%">
   <table width="300" border="0">
 	%GameTypeSelect%
 	%GameTypeButton%
@@ -13,6 +14,15 @@
       <td width="1%%">%MapButton%</td>
     </tr>
   </table>
+</form>
+<form method="post" action="%PostAction%" name="pug">
+  <table width="300" border="0">
+    <tr><td nowrap>PUG ID:</td>
+      <td><input type="text" name="PugId" value="%PugId%" maxlength="32" size="20"></td>
+      <td width="1%%"><input type="submit" name="SetPugId" value="Set"></td>
+    </tr>
+  </table>
+  <small>Changing the PUG ID restarts the current map.</small>
 </form>
 </body>
 </html>

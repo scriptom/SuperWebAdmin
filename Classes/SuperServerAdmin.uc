@@ -1797,6 +1797,51 @@ function QueryCurrentPlayers(SWARequest Request, SWAResponse Response)
 	IncludeUHTM(Response,CurrentPlayersPage$".uhtm");
 }
 
+// A PUG id is concatenated into the ServerTravel URL, so only [A-Za-z0-9_-], 1..32 chars are accepted;
+// anything else (?, =, spaces) could inject extra URL options. Returns "" when the id is not valid.
+function string SanitizePugId(string Id)
+{
+	local int i, c;
+
+	if (Id == "" || Len(Id) > 32)
+		return "";
+	for (i = 0; i < Len(Id); i++) {
+		c = Asc(Mid(Id, i, 1));
+		if (!((c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 45 || c == 95))
+			return "";
+	}
+	return Id;
+}
+
+// Always returns "?PugId=<id>" for the travel URL. The engine merges the current level's URL options into the
+// next level's URL, so a PugId stays until it is overridden: a missing or invalid id is sent as an empty
+// "?PugId=" so it clears the previous one instead of silently keeping it.
+function string PugIdOption(SWARequest Request)
+{
+	local string Id, Clean;
+
+	Id = Request.GetVariable("PugId", "");
+	Clean = SanitizePugId(Id);
+	if (Id != "" && Clean == "")
+		log("SWA: "$Request.UserName$"("$Request.ClientIP$") sent an invalid PugId, it was cleared.");
+	else
+		log("SWA: PugId '"$Clean$"' set on the travel URL.");
+	return "?PugId="$Clean;
+}
+
+// The PugId of the running level, read from its URL (the same way GameEventsPublisher does).
+function string CurrentPugId()
+{
+	local string url;
+	local int p;
+
+	url = Level.GetLocalURL();
+	p = InStr(url, "?");
+	if (p < 0)
+		return "";
+	return SanitizePugId(Level.Game.ParseOption(Mid(url, p), "PugId"));
+}
+
 function QueryCurrentGame(SWARequest Request, SWAResponse Response)
 {
 	local ListItem ExcludeMaps, IncludeMaps;
@@ -1804,7 +1849,7 @@ function QueryCurrentGame(SWARequest Request, SWAResponse Response)
 	local string NewGameType;
 
 	if (Request.GetVariable("SwitchGameTypeAndMap", "") != "") {
-		Level.ServerTravel(Request.GetVariable("MapSelect")$"?game="$Request.GetVariable("GameTypeSelect")$"?mutator="$UsedMutators(), false);
+		Level.ServerTravel(Request.GetVariable("MapSelect")$"?game="$Request.GetVariable("GameTypeSelect")$"?mutator="$UsedMutators()$PugIdOption(Request), false);
 		Response.Subst("Title", "Please Wait");
 		Response.Subst("Message", "The server is now switching to map '"$Request.GetVariable("MapSelect")$"' and game type '"$Request.GetVariable("MapSelect")$"'.  Please allow 10-15 seconds while the server changes levels.");
 		log("SWA: "$Request.UserName$"("$Request.ClientIP$") has switched map to '"$Request.GetVariable("MapSelect")$"' and game type to '"$Request.GetVariable("MapSelect")$"'.");
@@ -1823,10 +1868,19 @@ function QueryCurrentGame(SWARequest Request, SWAResponse Response)
 		Response.Subst("GameTypeSelect", NewClass.default.GameName$"<input type=\"hidden\" name=\"GameTypeSelect\" value=\""$NewGameType$"\">");
 		Response.Subst("MapSelect", GenerateMapListSelect(ExcludeMaps));
 		Response.Subst("PostAction", CurrentGamePage);
+		Response.Subst("PugId", CurrentPugId());
 		IncludeUHTM(Response,CurrentGamePage$".uhtm");
 	}
+	else if (Request.GetVariable("SetPugId", "") != "") {
+		// Changing the PugId needs a level reload: it lives in the level URL.
+		Level.ServerTravel(Left(string(Level), InStr(string(Level), "."))$".unr"$"?game="$Level.Game.Class$"?mutator="$UsedMutators()$PugIdOption(Request), false);
+		Response.Subst("Title", "Please Wait");
+		Response.Subst("Message", "The PUG ID is being changed and the current map is restarting.    Please allow 10-15 seconds while the server changes levels.");
+		log("SWA: "$Request.UserName$"("$Request.ClientIP$") changed the PugId (the map is restarting).");
+		IncludeUHTM(Response,MessageUHTM);
+	}
 	else if (Request.GetVariable("SwitchMap", "") != "") {
-		Level.ServerTravel(Request.GetVariable("MapSelect")$"?game="$Level.Game.Class$"?mutator="$UsedMutators(), false);
+		Level.ServerTravel(Request.GetVariable("MapSelect")$"?game="$Level.Game.Class$"?mutator="$UsedMutators()$PugIdOption(Request), false);
 		Response.Subst("Title", "Please Wait");
 		Response.Subst("Message", "The server is now switching to map '"$Request.GetVariable("MapSelect")$"'.    Please allow 10-15 seconds while the server changes levels.");
 		log("SWA: "$Request.UserName$"("$Request.ClientIP$") has switched map to '"$Request.GetVariable("MapSelect")$"'.");
@@ -1845,6 +1899,7 @@ function QueryCurrentGame(SWARequest Request, SWAResponse Response)
 			Response.Subst("GameTypeButton", "<td width=\"1%%\"><input type=\"submit\" name=\"SwitchGameType\" value=\"Switch\"></td>");
 		}
 		Response.Subst("MapSelect", GenerateMapListSelect(ExcludeMaps, Left(string(Level), InStr(string(Level), "."))$".unr") );		Response.Subst("PostAction", CurrentGamePage);
+		Response.Subst("PugId", CurrentPugId());
 		IncludeUHTM(Response,CurrentGamePage$".uhtm");
 	}
 }
