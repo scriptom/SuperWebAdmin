@@ -1,0 +1,7 @@
+<title>%Title%</title>
+</head>
+<frameset rows="60,*" cols="*" border="0">
+  <frame src="%MenuURI%" name="menu" noresize frameborder="0">
+  <frame src="%MainURI%" name="main" noresize frameborder="0">
+</frameset>
+</html>

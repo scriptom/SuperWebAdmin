@@ -1,0 +1,18 @@
+<title>%Title%</title>
+</head>
+<body>
+<form method="post" action="%PostAction%" name="game">
+  <table width="300" border="0">
+	%GameTypeSelect%
+	%GameTypeButton%
+    </tr>
+    <tr><td nowrap>Switch Map:</td>
+      <td><select name="MapSelect">
+%MapSelect%
+      </select></td>
+      <td width="1%%">%MapButton%</td>
+    </tr>
+  </table>
+</form>
+</body>
+</html>

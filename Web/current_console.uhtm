@@ -1,0 +1,7 @@
+<title>%Title%</title>
+</head>
+<frameset rows="*,40" cols="*" border="0">
+  <frame src="%LogURI%#END">
+  <frame src="%SayURI%" marginheight="0" noresize scrolling=no>
+</frameset>
+</html>

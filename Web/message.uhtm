@@ -1,0 +1,7 @@
+<title>%Title%</title>
+</head>
+<body>
+<div style="font-weight: bold;">%Title%</div>
+<div>%Message%</div>
+</body>
+</html>

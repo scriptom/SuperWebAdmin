@@ -1,0 +1,9 @@
+<title>%Title%</title>
+<meta http-equiv="refresh" content="5">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</head>
+<body id="consolelog" onload="setTimeout('location.reload()', 5005);">
+%LogText%
+<a name="END"></a>
+</body>
+</html>

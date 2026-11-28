@@ -1,0 +1,118 @@
+<title>%Title%</title>
+</head>
+<body>
+<form method="post" action="%PostAction%">
+<table cellpading="2">
+<i>Designed for [ASC] ATH Server Controller Version 7.50 (<a href="http://asc.atomicunreal.com/">http://asc.atomicunreal.com</a>)</i>
+
+    <tr>
+      <td>Level 1 Slot Limit</td>
+      <td><input type="text" name="Lvl1Limit" size="2" value="%Lvl1Limit%"></td>
+    </tr>
+    <tr>
+      <td>Level 3 Slot Limit</td>
+      <td><input type="text" name="Lvl3Limit" size="2" value="%Lvl3Limit%"></td>
+    </tr>
+    <tr>
+      <td>Show Player's Level on Join?</td>
+      <td><input type="checkbox" value="true" name="ShowLevelJoin"%ShowLevelJoin%></td>
+    </tr>
+    <tr>
+      <td>Boot The Server With ASC?</td>
+      <td><input type="checkbox" value="true" name="bASCboot"%bASCboot%></td>
+    </tr>
+    <tr>
+      <td>Amount of Time To Protect Repawners (0=Disable)</td>
+      <td><input type="text" name="RespawnPTime" size="2" value="%RespawnPTime%"></td>
+    </tr>
+    <tr>
+      <td>Respawners Can Damage Unprotected Players?</td>
+      <td><input type="checkbox" value="true" name="bRespawnerCanDamage"%bRespawnerCanDamage%></td>
+    </tr>
+    <tr>
+      <td>Expire Spawn Protection on Item Pickup?</td>
+      <td><input type="checkbox" value="true" name="bExpireOnPickup"%bExpireOnPickup%></td>
+    </tr>
+    <tr>
+      <td>Teamkill Protection?</td>
+      <td><input type="checkbox" value="true" name="bTeamKillP"%bTeamKillP%></td>
+    </tr>
+    <tr>
+      <td>Frag Recovery System?</td>
+      <td><input type="checkbox" value="true" name="bFragP"%bFragP%></td>
+    </tr>
+    <tr>
+      <td>Allow Team Balancing?</td>
+      <td><input type="checkbox" value="true" name="bTeamBalance"%bTeamBalance%></td>
+    </tr>
+    <tr>
+      <td>Attempt To Block Unevening Teamswitches?</td>
+      <td><input type="checkbox" value="true" name="bBlockBadSwitches"%bBlockBadSwitches%></td>
+    </tr>
+    <tr>
+      <td>Auto-Balance Teams Every x Seconds (0=Disable)</td>
+      <td><input type="text" name="AutoBalance" size="2" value="%AutoBalance%"></td>
+    </tr>
+    <tr>
+      <td>Protect A Tag? (eg. Clan Tag)</td>
+      <td><input type="text" name="PTag" size="6" value="%PTag%"></td>
+    </tr>
+    <tr>
+      <td>ASC Match Password</td>
+      <td><input type="text" name="s_password" value="%s_password%"></td>
+    </tr>
+    <tr>
+      <td>Number of Matches To Keep Password Enabled</td>
+      <td><input type="text" name="s_passcount" size="2" value="%s_passcount%"></td>
+    </tr>
+    <tr>
+      <td>Allow Spectators Without The Password?</td>
+      <td><input type="checkbox" value="true" name="bAllowSpec"%bAllowSpec%></td>
+    </tr>
+    <tr>
+      <td>MaxPlayers of The Server (0=Get From Server's INI)</td>
+      <td><input type="text" name="s_MaxPlayers" size="2" value="%s_MaxPlayers%"></td>
+    </tr>
+    <tr>
+      <td>KickIdlers Features?</td>
+      <td><input type="checkbox" value="true" name="bKickIdlers"%bKickIdlers%></td>
+    </tr>
+    <tr>
+      <td>Amount of Time Before Kicking Idle Players</td>
+      <td><input type="text" name="KickTime" size="3" value="%KickTime%"></td>
+    </tr>
+    <tr>
+      <td>Anti-Lag System?</td>
+      <td><input type="checkbox" value="true" name="bAntiLag"%bAntiLag%></td>
+    </tr>
+    <tr>
+      <td>Max Packetloss (0=Ignore)</td>
+      <td><input type="text" name="maxPacketLoss" size="2" value="%maxPacketLoss%"></td>
+    </tr>
+    <tr>
+      <td>Max Ping (0=Ignore)</td>
+      <td><input type="text" name="maxPing" size="4" value="%maxPing%"></td>
+    </tr>
+    <tr>
+      <td>Amount of Time To Mute Spammers</td>
+      <td><input type="text" name="SpamSecs" size="2" value="%SpamSecs%"></td>
+    </tr>
+    <tr>
+      <td>Advertise "[ASC]" In Server Name?</td>
+      <td><select name="Advertise"><option value="0"%AdNone%>Disable</option><option value="1"%AdStart%>Beginning</option><option value="2"%AdEnd%>End</option></select></td>
+    </tr>
+    <tr>
+      <td>Allow WebAdmin To Give ASC Console Commands?</td>
+      <td><input type="checkbox" value="true" name="bRemoteAccess"%bRemoteAccess%></td>
+    </tr>
+    <tr>
+      <td>Use ASC Action Logging?</td>
+      <td><input type="checkbox" value="true" name="bUseLogging"%bUseLogging%></td>
+    </tr>
+
+	<tr><td colspan="2">&nbsp;</td></tr>
+    <tr align="right"><td colspan="5"><input type="submit" name="Apply" value="Apply"></td></tr>
+</table>
+</form>
+</body>
+</html>

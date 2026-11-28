@@ -1,0 +1,13 @@
+<title>%Title%</title>
+</head>
+<body onload="document.getElementById('inp').focus()">
+<form method="post" action="%PostAction%" name="consolesend" target="_parent">
+  <table width="100%%">
+    <tr>
+      <td><input type="text" name="SendText" value="%DefaultSendText%" size="60" id="inp" /></td>
+      <td nowrap width="1%%"><input type="submit" name="Send" value="Send"></td>
+    </tr>
+  </table>
+</form>
+</body>
+</html>

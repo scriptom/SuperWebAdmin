@@ -1,0 +1,16 @@
+<title>%Title%</title>
+</head>
+<body id="topmenu">
+<table width="100%%" border="0" align="left">
+  <tr>
+    <td rowspan="2" id="servername">%ServerName%</td>
+    <td class="%CurrentClass%"><a href="%CurrentURI%" target="_top">Current</a></td>
+    <td class="%NormalClass%"><a href="http://www.unrealadmin.org" target="_top">UnrealAdmin.org</a></td>
+  </tr>
+  <tr>
+    <td class="%DefaultsClass%"><a href="%DefaultsURI%" target="_top">Defaults</a></td>
+    %SuperAdmin%
+  </tr>
+</table>
+</body>
+</html>

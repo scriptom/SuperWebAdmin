@@ -1,0 +1,25 @@
+<title>%Title%</title>
+</head>
+<body id="leftmenu">
+<form method="post" action="%PostAction%" target="_parent">
+  <input type="hidden" name="GameType" value="%GameType%">
+  <input type="hidden" name="Page" value="%Page%">
+  <table width="100%%" border="0" align="center">
+    %GameTypeSel%
+    %Maps%
+    %Rules%
+    %Settings%
+    %Bots%
+    %IPPolicy%
+    %UTBanList%
+    %OPBanList%
+    %DynaList%
+    %EditUTList%
+    %EditOPList%
+    %EditDynaList%
+    %Password%
+    %Restart%
+  </table>
+  <br></form>
+</body>
+</html>

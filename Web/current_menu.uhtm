@@ -1,0 +1,15 @@
+<title>%Title%</title>
+</head>
+<body id="leftmenu">
+<table width="100%%" border="0" align="center">
+  %Game%
+  %Players%
+  %Console%
+  %Mutators%
+  %Rules%
+  %MvrControl%
+  %QuickSet%
+  %Restart%
+</table>
+</body>
+</html>
