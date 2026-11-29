@@ -14,5 +14,10 @@
     </tr>
   </table>
 </form>
+<table width="300" border="0">
+  <tr><td nowrap>PUG ID:</td>
+    <td>%PugId%</td>
+  </tr>
+</table>
 </body>
 </html>
