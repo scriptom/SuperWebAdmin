@@ -1,0 +1,87 @@
+name: Build and release
+
+# Compiles SuperWebAdmin.u with UCC on merge to master and publishes it as a GitHub release.
+#
+# Why a self-hosted runner: UCC.exe and the base game packages (Core, Engine, Botpack, UWeb, UTServerAdmin...)
+# are proprietary and cannot be downloaded in a hosted runner. Provide a Windows runner labelled
+# `unrealtournament` with a UT469 install DEDICATED to CI (the job deletes and rebuilds System\SuperWebAdmin.u
+# inside it), and set the repository variable UT_DIR to that install's root, e.g. C:\ci\UnrealTournament
+# (the folder that contains System\UCC.exe).
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: [self-hosted, windows, unrealtournament]
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      UT_DIR: ${{ vars.UT_DIR }}
+      PKG: SuperWebAdmin
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the UT install
+        run: |
+          if (-not $env:UT_DIR -or -not (Test-Path "$env:UT_DIR\System\UCC.exe")) {
+            throw "Repository variable UT_DIR must point at a UT install containing System\UCC.exe (got '$env:UT_DIR')"
+          }
+
+      - name: Stage sources into the install
+        run: |
+          $dst = "$env:UT_DIR\$env:PKG"
+          if (Test-Path $dst) { Remove-Item $dst -Recurse -Force }
+          New-Item -ItemType Directory "$dst" | Out-Null
+          Copy-Item Classes "$dst\Classes" -Recurse
+          # UCC skips packages whose .u exists, so remove the old one to force a rebuild.
+          Remove-Item "$env:UT_DIR\System\$env:PKG.u" -Force -ErrorAction SilentlyContinue
+          # The package must be listed in EditPackages (after its dependencies).
+          $ini = "$env:UT_DIR\System\UnrealTournament.ini"
+          if (-not (Select-String -Path $ini -Pattern "^EditPackages=$env:PKG\s*$" -Quiet)) {
+            throw "EditPackages=$env:PKG is missing from $ini"
+          }
+
+      - name: Compile
+        run: |
+          Push-Location "$env:UT_DIR\System"
+          & .\UCC.exe make -nobind 2>&1 | Tee-Object -FilePath "$env:RUNNER_TEMP\ucc-make.log"
+          Pop-Location
+          if (-not (Test-Path "$env:UT_DIR\System\$env:PKG.u")) {
+            throw "UCC did not produce $env:PKG.u, see the log above"
+          }
+          if (Select-String -Path "$env:RUNNER_TEMP\ucc-make.log" -Pattern "Error, |Failed to compile" -Quiet) {
+            throw "UCC reported compile errors"
+          }
+
+      - name: Package
+        run: |
+          New-Item -ItemType Directory dist | Out-Null
+          Copy-Item "$env:UT_DIR\System\$env:PKG.u" dist\
+          # Server install layout: System\SuperWebAdmin.u + Web\*
+          New-Item -ItemType Directory pkg\System | Out-Null
+          Copy-Item "dist\$env:PKG.u" pkg\System\
+          Copy-Item Web pkg\Web -Recurse
+          Compress-Archive -Path pkg\* -DestinationPath "dist\$env:PKG-${{ github.run_number }}.zip"
+          (Get-FileHash "dist\$env:PKG.u" -Algorithm SHA256).Hash + "  $env:PKG.u" | Set-Content dist\SHA256SUMS.txt
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "build-${{ github.run_number }}"
+          gh release create $tag dist\* `
+            --target ${{ github.sha }} `
+            --title "SuperWebAdmin $tag" `
+            --generate-notes
