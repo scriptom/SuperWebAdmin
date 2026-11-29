@@ -1871,14 +1871,6 @@ function QueryCurrentGame(SWARequest Request, SWAResponse Response)
 		Response.Subst("PugId", CurrentPugId());
 		IncludeUHTM(Response,CurrentGamePage$".uhtm");
 	}
-	else if (Request.GetVariable("SetPugId", "") != "") {
-		// Changing the PugId needs a level reload: it lives in the level URL.
-		Level.ServerTravel(Left(string(Level), InStr(string(Level), "."))$".unr"$"?game="$Level.Game.Class$"?mutator="$UsedMutators()$PugIdOption(Request), false);
-		Response.Subst("Title", "Please Wait");
-		Response.Subst("Message", "The PUG ID is being changed and the current map is restarting.    Please allow 10-15 seconds while the server changes levels.");
-		log("SWA: "$Request.UserName$"("$Request.ClientIP$") changed the PugId (the map is restarting).");
-		IncludeUHTM(Response,MessageUHTM);
-	}
 	else if (Request.GetVariable("SwitchMap", "") != "") {
 		Level.ServerTravel(Request.GetVariable("MapSelect")$"?game="$Level.Game.Class$"?mutator="$UsedMutators()$PugIdOption(Request), false);
 		Response.Subst("Title", "Please Wait");
