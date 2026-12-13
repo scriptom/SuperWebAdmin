@@ -92,6 +92,7 @@ function BeginPlay()
 	SWA.ListenPort=BindPort( Config.ListenPort );
 	SWA.bListen=Listen();
 	SWA.Init();
+	Log("SWA: PugId integration build 2026-12-13 loaded.");
 }
 
 event Destroyed()
