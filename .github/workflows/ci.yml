@@ -30,7 +30,7 @@ jobs:
 
     steps:
       - name: Checkout SuperWebAdmin
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Determine version and release settings
         id: meta
@@ -76,7 +76,7 @@ jobs:
 
       - name: Cache OldUnreal ${{ env.UT_PATCH_TAG }} patch
         id: cache-patch
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .ut-cache/patch
           key: oldunreal-patch-${{ env.UT_PATCH_TAG }}-linux-amd64
@@ -94,7 +94,7 @@ jobs:
 
       - name: Cache Botpack build assets
         id: cache-assets
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .ut-cache/botpack-assets
           key: ut99-botpack-assets-v1-${{ hashFiles('scripts/fetch-botpack-assets.sh') }}
@@ -119,7 +119,7 @@ jobs:
 
       - name: Save UCC.log on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ucc-output
           path: |
@@ -129,7 +129,7 @@ jobs:
           retention-days: 7
 
       - name: Upload build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.ZIP_NAME }}
           path: dist/${{ env.ZIP_NAME }}.zip
