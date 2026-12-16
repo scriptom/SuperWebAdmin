@@ -62,15 +62,18 @@ jobs:
             pkg_ver="${safe_branch}-${short_sha}"
           fi
 
+          swa_build="#${GITHUB_RUN_NUMBER}-${short_sha}"
           zip_name="SuperWebAdmin_${pkg_ver}"
           {
             echo "PKG_VER=${pkg_ver}"
+            echo "SWA_BUILD=${swa_build}"
             echo "ZIP_NAME=${zip_name}"
             echo "RELEASE_TAG=${release_tag}"
             echo "SHOULD_RELEASE=${should_release}"
           } >> "${GITHUB_ENV}"
 
           echo "Package version : ${pkg_ver}"
+          echo "Build ID        : ${swa_build}"
           echo "Zip filename    : ${zip_name}.zip"
           echo "Publish release : ${should_release} (${release_tag:-none})"
 
@@ -115,7 +118,9 @@ jobs:
           ./scripts/build.sh \
             --ut-dir "${RUNNER_TEMP}/ut469e" \
             --out-dir dist \
-            --zip-name "${ZIP_NAME}"
+            --zip-name "${ZIP_NAME}" \
+            --version "${PKG_VER}" \
+            --build "${SWA_BUILD}"
 
       - name: Save UCC.log on failure
         if: failure()

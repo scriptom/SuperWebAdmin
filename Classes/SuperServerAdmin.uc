@@ -170,7 +170,8 @@ event Init()
 	}
 
 	log("+=============================+");
-	log("|     SUPER WEBADMIN 0.97c    |");
+	log("| SUPER WEBADMIN "$class'SWAVersion'.default.Version);
+	log("| Build: "$class'SWAVersion'.default.Build);
 	log("| Author: Rush(rush@u.one.pl) |");
 	log("|    Running at port: "$GetPortStr()$"|");
 	log("+-----------------------------+");
@@ -1261,7 +1262,7 @@ function QueryRoot(SWARequest Request, SWAResponse Response)
 
 	GroupPage = Request.GetVariable("Group", CurrentPage);
 
-	Response.Subst("Title", Config.AdminRealm@"(SuperWebAdmin 0.97c)");
+	Response.Subst("Title", Config.AdminRealm@"(SuperWebAdmin "$class'SWAVersion'.default.Version$" "$class'SWAVersion'.default.Build$")");
 	Response.Subst("MenuURI", MenuPage$"?Group="$GroupPage);
 	Response.Subst("MainURI", GroupPage);
 
@@ -1317,6 +1318,10 @@ function QueryWelcomePage(SWARequest Request, SWAResponse Response)
 	default:
 		Response.Subst("Status","None, heh."); break;
 	}
+
+	Response.Subst("Title", Config.AdminRealm@"(SuperWebAdmin "$class'SWAVersion'.default.Version$" "$class'SWAVersion'.default.Build$")");
+	Response.Subst("Version", class'SWAVersion'.default.Version);
+	Response.Subst("Build", class'SWAVersion'.default.Build);
 
 	if(OPBanEnabled)
 		Response.Subst("OPBan", "OPBan v0.7(by PurplePants) - Enabled!");

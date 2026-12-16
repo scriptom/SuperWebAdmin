@@ -2,7 +2,8 @@
 </head>
 <body>
 <span id="welcome">
-Welcome to SuperWebAdmin 0.97c</span><br />
+Welcome to SuperWebAdmin %Version%</span><br />
+<div id="build">Build: %Build%</div>
 <div id="author">Author: [es]Rush</div>
 <div class="apps">%OPBan%</div>
 <div class="apps">%IpToCountry%</div>
