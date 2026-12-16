@@ -1,0 +1,42 @@
+name: Refresh Unreal Arena changelog
+on:
+  push:
+    branches: [master]
+  pull_request:
+    types: [labeled, unlabeled, edited]
+    branches: [master]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  refresh:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'push' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.merged == true &&
+      ((contains(github.event.pull_request.labels.*.name, 'changelog') &&
+      contains(github.event.pull_request.labels.*.name, 'deployed') &&
+      !contains(github.event.pull_request.labels.*.name, 'internal')) ||
+      ((github.event.action == 'labeled' || github.event.action == 'unlabeled') &&
+      (github.event.label.name == 'changelog' || github.event.label.name == 'deployed' ||
+      github.event.label.name == 'internal'))))
+    runs-on: ubuntu-latest
+    steps:
+      # Never check out or execute pull request code in this trusted workflow.
+      - name: Request changelog refresh
+        env:
+          DISPATCH_TOKEN: ${{ secrets.UA_CHANGELOG_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$DISPATCH_TOKEN" ]; then
+            echo "::warning::UA_CHANGELOG_DISPATCH_TOKEN is not configured; no refresh requested."
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 30 \
+            --request POST \
+            --header "Authorization: Bearer $DISPATCH_TOKEN" \
+            --header "Accept: application/vnd.github+json" \
+            --header "Content-Type: application/json" \
+            --data '{"ref":"main","inputs":{"discord_mode":"auto"}}' \
+            --output /dev/null \
+            "https://api.github.com/repos/toastycl/UnrealArena-Changelog/actions/workflows/pages.yml/dispatches"
+          echo "Changelog refresh requested."

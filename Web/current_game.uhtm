@@ -2,6 +2,7 @@
 </head>
 <body>
 <form method="post" action="%PostAction%" name="game">
+  <input type="hidden" name="PugId" value="%PugId%">
   <table width="300" border="0">
 	%GameTypeSelect%
 	%GameTypeButton%
@@ -14,5 +15,10 @@
     </tr>
   </table>
 </form>
+<table width="300" border="0">
+  <tr><td nowrap>PUG ID:</td>
+    <td>%PugId%</td>
+  </tr>
+</table>
 </body>
 </html>
