@@ -10,6 +10,8 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 UT_DIR=""
 OUT_DIR="${REPO_ROOT}/dist"
 ZIP_NAME="SuperWebAdmin"
+SWA_VERSION=""
+SWA_BUILD=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -23,6 +25,14 @@ while [[ $# -gt 0 ]]; do
       ;;
     --zip-name)
       ZIP_NAME="$2"
+      shift 2
+      ;;
+    --version)
+      SWA_VERSION="$2"
+      shift 2
+      ;;
+    --build)
+      SWA_BUILD="$2"
       shift 2
       ;;
     *)
@@ -45,6 +55,31 @@ OUT_DIR="$(cd "$OUT_DIR" && pwd)"
 rm -rf "${UT_DIR}/SuperWebAdmin"
 mkdir -p "${UT_DIR}/SuperWebAdmin"
 cp -r "${REPO_ROOT}/Classes" "${UT_DIR}/SuperWebAdmin/Classes"
+
+# Stamp version and build metadata into staged SWAVersion.uc when provided
+if [[ -n "$SWA_VERSION" || -n "$SWA_BUILD" ]]; then
+  ver_val="${SWA_VERSION:-0.97c-dev}"
+  bld_val="${SWA_BUILD:-local}"
+  ver_esc="$(printf '%s' "$ver_val" | sed 's/\\/\\\\/g; s/"/\\"/g')"
+  bld_esc="$(printf '%s' "$bld_val" | sed 's/\\/\\\\/g; s/"/\\"/g')"
+  cat > "${UT_DIR}/SuperWebAdmin/Classes/SWAVersion.uc" << EOF
+//=============================================================================
+// SWAVersion.
+// Build-time version and build metadata. Stamped by scripts/build.sh.
+//=============================================================================
+class SWAVersion extends Object;
+
+var string Version;
+var string Build;
+
+defaultproperties
+{
+	Version="${ver_esc}"
+	Build="${bld_esc}"
+}
+EOF
+  echo "Stamped SWAVersion.uc: Version=${ver_val}, Build=${bld_val}"
+fi
 
 # Always force a clean compile (UCC skips packages whose .u already exists)
 rm -f "${UT_DIR}/System/SuperWebAdmin.u" "${UT_DIR}/System64/SuperWebAdmin.u" "${UT_DIR}/System64/UCC.log"

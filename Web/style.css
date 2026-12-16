@@ -146,6 +146,10 @@ body#leftmenu select {
 	font-size: 24px;
 }
 
+#build {
+	font-size: 13px;
+}
+
 #author {
 	font-size: 15px;
 }
