@@ -173,6 +173,7 @@ event Init()
 	log("| SUPER WEBADMIN "$class'SWAVersion'.default.Version);
 	log("| Build: "$class'SWAVersion'.default.Build);
 	log("| Author: Rush(rush@u.one.pl) |");
+	log("| Credits: telfakiu a.k.a. D4RR3N");
 	log("|    Running at port: "$GetPortStr()$"|");
 	log("+-----------------------------+");
 	if(!bListen)

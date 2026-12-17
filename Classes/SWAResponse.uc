@@ -100,7 +100,7 @@ function SendStandardHeaders( optional string ContentType, optional bool bCache 
 		ContentType = "text/html";
 	if(!bSentResponse)
 		HTTPResponse("HTTP/1.1 200 OK");
-	HTTPHeader("Server: SuperWebAdmin Web Server "$class'SWAVersion'.default.Version$" ("$class'SWAVersion'.default.Build$") by [es]Rush");
+	HTTPHeader("Server: SuperWebAdmin Web Server "$class'SWAVersion'.default.Version$" ("$class'SWAVersion'.default.Build$") by [es]Rush & telfakiu a.k.a. D4RR3N");
 	HTTPHeader("Content-Type: "$ContentType);
 	if(ContentType=="text/html")
 		HTTPHeader("Cache-Control: no-cache");

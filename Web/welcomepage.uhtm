@@ -5,6 +5,7 @@
 Welcome to SuperWebAdmin %Version%</span><br />
 <div id="build">Build: %Build%</div>
 <div id="author">Author: [es]Rush</div>
+<div id="credits">Credits: telfakiu a.k.a. D4RR3N</div>
 <div class="apps">%OPBan%</div>
 <div class="apps">%IpToCountry%</div>
 <div class="apps">%UTDC%</div><br />
